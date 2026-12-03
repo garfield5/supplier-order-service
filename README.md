@@ -4,14 +4,16 @@ A synthetic supplier application for creating and retrieving orders. Each order 
 
 ## Run locally
 
-Use JDK 21 and a local PostgreSQL database named `supplier_orders`. Set `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD` for a local role that can create tables in that database. Set `SPRING_DATASOURCE_URL` if it differs from `jdbc:postgresql://localhost:5432/supplier_orders`. The app uses Hibernate schema updates for this local fixture.
+Use JDK 21 and Docker Compose. The `local` Spring profile uses the synthetic Compose credentials and connects to PostgreSQL on localhost port 5432.
 
 ```sh
-sh ./mvnw verify
-sh ./mvnw spring-boot:run
+docker compose up -d --wait
+sh ./mvnw spring-boot:run "-Dspring-boot.run.profiles=local"
 ```
 
-On Windows, run `.\mvnw.cmd verify` and `.\mvnw.cmd spring-boot:run`. The tests use mocked persistence and run without PostgreSQL.
+On Windows, substitute `.\mvnw.cmd` for `sh ./mvnw`. Run `docker compose down` to stop PostgreSQL and retain the local data in its named volume.
+
+Run `./mvnw test` for unit tests or `./mvnw verify` for unit and integration tests. Integration tests require Docker and start their own PostgreSQL container independently of Compose.
 
 ## API
 
